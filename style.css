@@ -81,3 +81,6 @@ footer small{color:#555}
 .article .work-list{list-style:none;padding-left:18px;margin-top:0}
 .article .work-list li{position:relative;padding-left:26px;padding-top:6px}
 .article .work-list li::before{content:"";position:absolute;left:0;top:-4px;width:18px;height:calc(.85em + 12px);border-left:2px solid var(--steel);border-bottom:2px solid var(--steel)}
+.article .work-list li{padding-left:32px}
+.article .work-list li::before{width:16px}
+.article .work-list li::after{content:"";position:absolute;left:15px;top:calc(.85em + 2px);border-left:9px solid var(--steel);border-top:5px solid transparent;border-bottom:5px solid transparent}
