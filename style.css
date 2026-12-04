@@ -84,3 +84,7 @@ footer small{color:#555}
 .article .work-list li{padding-left:32px}
 .article .work-list li::before{width:16px}
 .article .work-list li::after{content:"";position:absolute;left:15px;top:calc(.85em + 2px);border-left:9px solid var(--steel);border-top:5px solid transparent;border-bottom:5px solid transparent}
+/* arrow: fixed geometry so the head sits exactly on the line */
+.article .work-list li{line-height:26px;padding-top:6px}
+.article .work-list li::before{top:-4px;height:24px;width:16px;border-width:0 0 2px 2px}
+.article .work-list li::after{left:14px;top:14px;border-left:10px solid var(--steel);border-top:5px solid transparent;border-bottom:5px solid transparent}
