@@ -88,3 +88,6 @@ footer small{color:#555}
 .article .work-list li{line-height:26px;padding-top:6px}
 .article .work-list li::before{top:-4px;height:24px;width:16px;border-width:0 0 2px 2px}
 .article .work-list li::after{left:14px;top:14px;border-left:10px solid var(--steel);border-top:5px solid transparent;border-bottom:5px solid transparent}
+/* arrow drawn as one SVG so the head is centered on the line */
+.article .work-list li::before,.article .work-list li::after{content:none}
+.article .work-list li .elbow{position:absolute;left:0;top:-1px;color:var(--steel);overflow:visible}
