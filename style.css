@@ -75,3 +75,5 @@ footer small{color:#555}
 .work-head{background:var(--mist);padding:14px 22px;border-left:4px solid var(--steel)}
 .work-head h2{margin:0!important;font-size:1.25rem}
 .article .work-desc{font-size:.95rem;padding:14px 4px 0;color:#2c3a45}
+.article .work-list{font-size:.95rem;color:#2c3a45;margin-top:6px}
+.article .work-list li{font-size:.95rem}
