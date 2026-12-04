@@ -91,3 +91,4 @@ footer small{color:#555}
 /* arrow drawn as one SVG so the head is centered on the line */
 .article .work-list li::before,.article .work-list li::after{content:none}
 .article .work-list li .elbow{position:absolute;left:0;top:-1px;color:var(--steel);overflow:visible}
+.article .work-list + .work-head,.article .work-desc + .work-head{margin-top:44px}
