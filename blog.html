@@ -1,0 +1,72 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications &amp; Resources | Silver Spring Youth Council</title>
+<meta name="description" content="Publications, blog posts and resources from the Silver Spring Youth Council for young people and families in Silver Spring and Montgomery County.">
+<link rel="canonical" href="https://silverspringyouthcouncil.github.io/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Silver Spring Youth Council">
+<meta property="og:title" content="Publications &amp; Resources | Silver Spring Youth Council">
+<meta property="og:description" content="Publications, blog posts and resources from the Silver Spring Youth Council for young people and families in Silver Spring and Montgomery County.">
+<meta property="og:url" content="https://silverspringyouthcouncil.github.io/blog.html">
+<meta property="og:image" content="https://silverspringyouthcouncil.github.io/photo1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261205b">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">SSYC</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+    <ul class="links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="programs.html">Our Work</a></li>
+      <li><a href="blog.html" class="active">Publications &amp; Resources</a></li>
+      <li><a href="meetings.html">Meetings</a></li>
+      <li><a href="join.html">Join</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="https://hellosnehanalluri.wixsite.com/pwcp" target="_blank" rel="noopener">World Children's Parliament</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="band">
+  <h1>Publications &amp; Resources</h1>
+</section>
+
+<section class="article wrap blog-list">
+  <h2 class="section-label">Publications</h2>
+{% if site.posts.size > 0 %}
+  {% for post in site.posts %}
+  <article class="post-card">
+    <p class="post-date">{{ post.date | date: "%B %-d, %Y" }}{% if post.author %} &middot; {{ post.author }}{% endif %}</p>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+    <a class="read-more" href="{{ post.url | relative_url }}">Read more &rarr;</a>
+  </article>
+  {% endfor %}
+{% else %}
+  <div class="placeholder"><div class="box"><h2>Coming soon</h2><p>Our first post is on its way.</p></div></div>
+{% endif %}
+
+  <h2 class="section-label" id="resources">Resources</h2>
+  <div class="placeholder"><div class="box"><h2>Coming soon</h2><p>Helpful resources for young people and families in Silver Spring and Montgomery County.</p></div></div>
+</section>
+<footer>
+  <div class="social">
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+    <a href="#">Email</a>
+  </div>
+  <small>&copy; 2026 Silver Spring Youth Council</small>
+</footer>
+</body>
+</html>

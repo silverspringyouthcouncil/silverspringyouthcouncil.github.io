@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title }} | Silver Spring Youth Council</title>
+<meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 155 }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Silver Spring Youth Council">
+<meta property="og:title" content="{{ page.title }} | Silver Spring Youth Council">
+<meta property="og:description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 155 }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{% if page.image %}{{ page.image | absolute_url }}{% else %}https://silverspringyouthcouncil.github.io/photo1.webp{% endif %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261205b">
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a href="/index.html" class="logo">SSYC</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+    <ul class="links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/about.html">About Us</a></li>
+      <li><a href="/programs.html">Our Work</a></li>
+      <li><a href="/blog.html" class="active">Publications &amp; Resources</a></li>
+      <li><a href="/meetings.html">Meetings</a></li>
+      <li><a href="/join.html">Join</a></li>
+      <li><a href="/contact.html">Contact Us</a></li>
+      <li><a href="https://hellosnehanalluri.wixsite.com/pwcp" target="_blank" rel="noopener">World Children's Parliament</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="titlebar post-title">
+  <h1>{{ page.title }}</h1>
+  <p class="post-date">{{ page.date | date: "%B %-d, %Y" }}{% if page.author %} &middot; {{ page.author }}{% endif %}</p>
+</section>
+
+<article class="article wrap post-body">
+{% if page.image %}<img class="post-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">{% endif %}
+{{ content }}
+<p class="back"><a href="/blog.html">&larr; Back to Publications &amp; Resources</a></p>
+</article>
+<footer>
+  <div class="social">
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+    <a href="#">Email</a>
+  </div>
+  <small>&copy; 2026 Silver Spring Youth Council</small>
+</footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+title: Silver Spring Youth Council
+url: https://silverspringyouthcouncil.github.io
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title.html
+exclude: [README.md]
