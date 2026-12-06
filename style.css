@@ -173,3 +173,16 @@ footer small{color:#555}
 .post-title .flair-tag{position:relative}
 .post-body p{text-indent:2em}
 .post-body .back,.post-body li p{text-indent:0}
+/* ===== Site-wide font: Libre Baskerville ===== */
+body,button,input,select,textarea{font-family:"Libre Baskerville",Georgia,serif}
+body{font-size:15px;line-height:1.75}
+h1,h2,h3,.band h1,.titlebar h1,.mv h2,.aims h2,.aim h3,.placeholder h2,.article h2,.work-head h2{font-family:"Libre Baskerville",Georgia,serif;font-weight:400}
+/* page title banners match the article title style */
+.band h1,.titlebar h1{font-style:italic;text-transform:none;letter-spacing:-.01em}
+.band h1{font-size:clamp(2.2rem,5.5vw,3.6rem);color:#24323d}
+.band h1::after{content:"";display:block;width:70px;height:3px;background:#f2c14e;margin:18px auto 0;border-radius:2px}
+.titlebar h1{font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.links a{font-size:.82rem;letter-spacing:.01em}
+.intro p{font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.8}
+.aim p{font-size:.82rem;line-height:1.6}
+@media (max-width:1100px){.links a{font-size:.78rem}}
