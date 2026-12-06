@@ -164,3 +164,12 @@ footer small{color:#555}
 .post-body h2{margin:40px 0 14px!important;font-size:1.45rem}
 .post-body h2:first-child{margin-top:0!important}
 .post-body p{margin-bottom:18px}
+/* ===== Article page: livelier title + indented paragraphs ===== */
+.post-title{background:linear-gradient(135deg,var(--ink) 0%,var(--steel) 60%,var(--band) 100%);padding:64px 20px 56px;position:relative;overflow:hidden}
+.post-title::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-90px;top:-120px;background:rgba(255,255,255,.07)}
+.post-title h1{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(2.2rem,5.5vw,3.6rem);letter-spacing:-.01em;line-height:1.15;max-width:900px;margin:14px auto 0;position:relative}
+.post-title h1::after{content:"";display:block;width:70px;height:3px;background:#f2c14e;margin:20px auto 0;border-radius:2px}
+.post-title .post-date{margin-top:16px;letter-spacing:.14em;font-size:.8rem;position:relative}
+.post-title .flair-tag{position:relative}
+.post-body p{text-indent:2em}
+.post-body .back,.post-body li p{text-indent:0}
