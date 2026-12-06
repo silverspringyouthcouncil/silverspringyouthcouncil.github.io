@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261205c">
+<link rel="stylesheet" href="/style.css?v=20261205d">
 </head>
 <body>
 <header>
@@ -26,7 +26,7 @@
       <li><a href="/index.html">Home</a></li>
       <li><a href="/about.html">About Us</a></li>
       <li><a href="/programs.html">Our Work</a></li>
-      <li><a href="/blog.html" class="active">Publications &amp; Resources</a></li>
+      <li><a href="/blog.html" class="active">Publications</a></li>
       <li><a href="/meetings.html">Meetings</a></li>
       <li><a href="/join.html">Join</a></li>
       <li><a href="/contact.html">Contact Us</a></li>
@@ -36,6 +36,7 @@
 </header>
 
 <section class="titlebar post-title">
+  {% if page.flair %}<span class="flair-tag light">{{ page.flair }}</span>{% endif %}
   <h1>{{ page.title }}</h1>
   <p class="post-date">{{ page.date | date: "%B %-d, %Y" }}{% if page.author %} &middot; {{ page.author }}{% endif %}</p>
 </section>
@@ -43,7 +44,7 @@
 <article class="article wrap post-body">
 {% if page.image %}<img class="post-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">{% endif %}
 {{ content }}
-<p class="back"><a href="/blog.html">&larr; Back to Publications &amp; Resources</a></p>
+<p class="back"><a href="/blog.html">&larr; Back to Publications</a></p>
 </article>
 <footer>
   <div class="social">

@@ -6,19 +6,19 @@ layout: null
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Publications &amp; Resources | Silver Spring Youth Council</title>
-<meta name="description" content="Publications, blog posts and resources from the Silver Spring Youth Council for young people and families in Silver Spring and Montgomery County.">
+<title>Publications | Silver Spring Youth Council</title>
+<meta name="description" content="Articles and publications from the Silver Spring Youth Council: college support, community issues and high school voices from Silver Spring and Montgomery County.">
 <link rel="canonical" href="https://silverspringyouthcouncil.github.io/blog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Silver Spring Youth Council">
-<meta property="og:title" content="Publications &amp; Resources | Silver Spring Youth Council">
-<meta property="og:description" content="Publications, blog posts and resources from the Silver Spring Youth Council for young people and families in Silver Spring and Montgomery County.">
+<meta property="og:title" content="Publications | Silver Spring Youth Council">
+<meta property="og:description" content="Articles and publications from the Silver Spring Youth Council: college support, community issues and high school voices from Silver Spring and Montgomery County.">
 <meta property="og:url" content="https://silverspringyouthcouncil.github.io/blog.html">
 <meta property="og:image" content="https://silverspringyouthcouncil.github.io/photo1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261205c">
+<link rel="stylesheet" href="style.css?v=20261205d">
 </head>
 <body>
 <header>
@@ -29,7 +29,7 @@ layout: null
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About Us</a></li>
       <li><a href="programs.html">Our Work</a></li>
-      <li><a href="blog.html" class="active">Publications &amp; Resources</a></li>
+      <li><a href="blog.html" class="active">Publications</a></li>
       <li><a href="meetings.html">Meetings</a></li>
       <li><a href="join.html">Join</a></li>
       <li><a href="contact.html">Contact Us</a></li>
@@ -38,28 +38,111 @@ layout: null
   </nav>
 </header>
 
-<section class="band">
-  <h1>Publications &amp; Resources</h1>
+<section class="pub-intro">
+  <div class="wrap">
+    <p class="kicker">SSYC Publications</p>
+    <h1>Publications</h1>
+    <p class="sub">Articles by young people in Silver Spring and Montgomery County on college support, community issues and life in high school.</p>
+  </div>
 </section>
 
-<section class="article wrap blog-list">
-  <h2 class="section-label">Publications</h2>
-{% if site.posts.size > 0 %}
-  {% for post in site.posts %}
-  <article class="post-card">
-    <p class="post-date">{{ post.date | date: "%B %-d, %Y" }}{% if post.author %} &middot; {{ post.author }}{% endif %}</p>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
-    <a class="read-more" href="{{ post.url | relative_url }}">Read more &rarr;</a>
-  </article>
-  {% endfor %}
-{% else %}
-  <div class="placeholder"><div class="box"><h2>Coming soon</h2><p>Our first post is on its way.</p></div></div>
-{% endif %}
-
-  <h2 class="section-label" id="resources">Resources</h2>
-  <div class="placeholder"><div class="box"><h2>Coming soon</h2><p>Helpful resources for young people and families in Silver Spring and Montgomery County.</p></div></div>
+<section class="pub-featured">
+  <div class="wrap">
+    <div class="pub-head">
+      <div>
+        <h2>Relevant Articles</h2>
+        <p>Highlighted reads picked by the council.</p>
+      </div>
+      <div class="carousel-btns">
+        <button type="button" class="car-btn" id="carPrev" aria-label="Scroll left">&larr;</button>
+        <button type="button" class="car-btn" id="carNext" aria-label="Scroll right">&rarr;</button>
+      </div>
+    </div>
+    <div class="carousel" id="carousel"></div>
+  </div>
 </section>
+
+<section class="pub-all">
+  <div class="wrap">
+    <h2>All Articles</h2>
+    <div class="pub-controls">
+      <input type="search" id="pubSearch" placeholder="Search articles..." aria-label="Search articles">
+      <div class="flairs" id="flairs" role="group" aria-label="Filter by flair"></div>
+      <label class="sort">Sort by
+        <select id="pubSort">
+          <option value="recent">Most recent</option>
+          <option value="popular">Most popular</option>
+        </select>
+      </label>
+    </div>
+    <div class="pub-grid" id="pubGrid"></div>
+    <p class="pub-empty" id="pubEmpty" hidden>No articles match your search yet.</p>
+  </div>
+</section>
+
+<script>
+const POSTS = [
+{% for post in site.posts %}  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+    "dateText": {{ post.date | date: "%b %-d, %Y" | jsonify }},
+    "author": {{ post.author | default: "SSYC Editorial Team" | jsonify }},
+    "flair": {{ post.flair | default: "" | jsonify }},
+    "excerpt": {{ post.excerpt | strip_html | strip_newlines | truncatewords: 32 | jsonify }},
+    "image": {% if post.image %}{{ post.image | relative_url | jsonify }}{% else %}""{% endif %},
+    "popularity": {{ post.popularity | default: 0 }},
+    "relevant": {% if post.relevant %}true{% else %}false{% endif %}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}];
+const FLAIRS = ["All","College Support","Community Issues","High School Voices"];
+let state = {flair:"All", q:"", sort:"recent"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function card(p){
+  return `<a class="pub-card" href="${p.url}">
+    ${p.flair ? `<span class="flair-tag">${esc(p.flair)}</span>` : ""}
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.excerpt)}</p>
+    <div class="meta"><span>${esc(p.author)}</span><span>${esc(p.dateText)}</span></div>
+  </a>`;
+}
+function slide(p){
+  const bg = p.image ? `style="background-image:url('${p.image}')"` : "";
+  return `<a class="slide ${p.image ? "has-img" : ""}" href="${p.url}" ${bg}>
+    <div class="slide-inner">
+      ${p.flair ? `<span class="flair-tag light">${esc(p.flair)}</span>` : ""}
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.excerpt)}</p>
+      <span class="slide-meta">${esc(p.author)} &middot; ${esc(p.dateText)} &rarr;</span>
+    </div>
+  </a>`;
+}
+function renderFlairs(){
+  document.getElementById("flairs").innerHTML = FLAIRS.map(f =>
+    `<button type="button" class="flair-btn${f===state.flair?" on":""}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+}
+function render(){
+  const q = state.q.trim().toLowerCase();
+  let list = POSTS.filter(p => (state.flair==="All" || p.flair===state.flair) &&
+    (!q || [p.title,p.excerpt,p.author,p.flair].join(" ").toLowerCase().includes(q)));
+  list.sort(state.sort==="popular"
+    ? (a,b) => (b.popularity-a.popularity) || b.date.localeCompare(a.date)
+    : (a,b) => b.date.localeCompare(a.date));
+  document.getElementById("pubGrid").innerHTML = list.map(card).join("");
+  document.getElementById("pubEmpty").hidden = list.length > 0;
+}
+const featured = POSTS.filter(p => p.relevant);
+const car = document.getElementById("carousel");
+car.innerHTML = (featured.length ? featured : POSTS.slice(0,6)).map(slide).join("");
+const step = () => (car.querySelector(".slide")?.offsetWidth || 300) + 20;
+document.getElementById("carPrev").onclick = () => car.scrollBy({left:-step(), behavior:"smooth"});
+document.getElementById("carNext").onclick = () => car.scrollBy({left: step(), behavior:"smooth"});
+document.getElementById("flairs").onclick = e => { const b=e.target.closest(".flair-btn"); if(!b) return; state.flair=b.dataset.f; renderFlairs(); render(); };
+document.getElementById("pubSearch").oninput = e => { state.q=e.target.value; render(); };
+document.getElementById("pubSort").onchange = e => { state.sort=e.target.value; render(); };
+renderFlairs(); render();
+</script>
 <footer>
   <div class="social">
     <a href="#">Instagram</a>
