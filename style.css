@@ -188,3 +188,19 @@ h1,h2,h3,.band h1,.titlebar h1,.mv h2,.aims h2,.aim h3,.placeholder h2,.article 
 @media (max-width:1100px){.links a{font-size:.78rem}}
 /* no italics on titles */
 .band h1,.titlebar h1,.post-title h1{font-style:normal}
+
+/* Contact form */
+.contact-wrap{max-width:760px}
+.contact-intro p{margin-bottom:26px}
+.contact-form{display:flex;flex-direction:column;gap:18px;background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:30px}
+.contact-form .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-form label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.contact-form input,.contact-form textarea{font:inherit;font-weight:400;font-size:.95rem;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.contact-form textarea{resize:vertical;min-height:140px}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--band);border-color:var(--steel)}
+.contact-form .req{color:#b4462e}
+.contact-form .opt{font-weight:400;color:#6b7a86;font-size:.85rem}
+.contact-form .form-note{font-size:.8rem;color:#6b7a86;margin:0}
+.contact-form button{align-self:flex-start;font:inherit;font-weight:700;background:var(--steel);color:#fff;border:0;border-radius:999px;padding:12px 30px;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+@media (max-width:600px){.contact-form .row{grid-template-columns:1fr}.contact-form{padding:22px}}

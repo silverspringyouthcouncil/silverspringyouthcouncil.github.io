@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Us | Silver Spring Youth Council</title>
-<meta name="description" content="Contact the Silver Spring Youth Council in Silver Spring, Maryland by email or social media.">
+<meta name="description" content="Contact the Silver Spring Youth Council in Silver Spring, Maryland. Send us a question or email silverspringyc@gmail.com.">
 <link rel="canonical" href="https://silverspringyouthcouncil.github.io/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Silver Spring Youth Council">
 <meta property="og:title" content="Contact Us | Silver Spring Youth Council">
-<meta property="og:description" content="Contact the Silver Spring Youth Council in Silver Spring, Maryland by email or social media.">
+<meta property="og:description" content="Contact the Silver Spring Youth Council in Silver Spring, Maryland. Send us a question or email silverspringyc@gmail.com.">
 <meta property="og:url" content="https://silverspringyouthcouncil.github.io/contact.html">
 <meta property="og:image" content="https://silverspringyouthcouncil.github.io/photo1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261206d">
+<link rel="stylesheet" href="style.css?v=20261207a">
 </head>
 <body>
 <header>
@@ -39,17 +39,44 @@
   <h1>Contact Us</h1>
 </section>
 
-<section class="placeholder">
-  <div class="box">
-    <h2>Coming soon</h2>
-    <p>This page will cover how to reach the council by email and social media.</p>
+<section class="article wrap contact-wrap">
+  <div class="contact-intro">
+    <h2>Send us a message</h2>
+    <p>Have a question about the Silver Spring Youth Council, our meetings or how to get involved? Fill out the form and we'll get back to you. You can also email us directly at <a href="mailto:silverspringyc@gmail.com">silverspringyc@gmail.com</a>.</p>
   </div>
+
+  <form class="contact-form" action="https://formsubmit.co/silverspringyc@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New message from the SSYC website">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://silverspringyouthcouncil.github.io/thanks.html">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="row">
+      <label>Name <span class="req">*</span>
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label>Contact email <span class="req">*</span>
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+    </div>
+    <label>Phone number <span class="opt">(optional)</span>
+      <input type="tel" name="phone" autocomplete="tel">
+    </label>
+    <label>Subject <span class="req">*</span>
+      <input type="text" name="subject" required>
+    </label>
+    <label>Message <span class="req">*</span>
+      <textarea name="message" rows="7" required></textarea>
+    </label>
+    <p class="form-note"><span class="req">*</span> Required</p>
+    <button type="submit">Send message</button>
+  </form>
 </section>
 <footer>
   <div class="social">
     <a href="#">Instagram</a>
     <a href="#">TikTok</a>
-    <a href="#">Email</a>
+    <a href="mailto:silverspringyc@gmail.com">Email</a>
   </div>
   <small>&copy; 2026 Silver Spring Youth Council</small>
 </footer>
