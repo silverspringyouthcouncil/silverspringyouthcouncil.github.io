@@ -204,3 +204,4 @@ h1,h2,h3,.band h1,.titlebar h1,.mv h2,.aims h2,.aim h3,.placeholder h2,.article 
 .contact-form button{align-self:flex-start;font:inherit;font-weight:700;background:var(--steel);color:#fff;border:0;border-radius:999px;padding:12px 30px;cursor:pointer}
 .contact-form button:hover{background:var(--ink)}
 @media (max-width:600px){.contact-form .row{grid-template-columns:1fr}.contact-form{padding:22px}}
+.contact-form .lbl{display:block}
