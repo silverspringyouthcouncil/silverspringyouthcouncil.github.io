@@ -210,3 +210,5 @@ h1,h2,h3,.band h1,.titlebar h1,.mv h2,.aims h2,.aim h3,.placeholder h2,.article 
 .logo{display:flex;align-items:center;gap:12px}
 .logo-mark{width:46px;height:46px;display:block}
 @media (max-width:520px){.logo-mark{width:38px;height:38px}}
+footer .footer-email{font-size:.9rem;margin:0 0 10px;color:var(--ink)}
+footer .footer-email a{color:var(--steel)}
