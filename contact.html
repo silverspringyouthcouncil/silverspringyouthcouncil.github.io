@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261207d">
+<link rel="stylesheet" href="style.css?v=20261207e">
 </head>
 <body>
 <header>
@@ -45,7 +45,7 @@
     <p>Have a question about the Silver Spring Youth Council, our meetings or how to get involved? Fill out the form and we'll get back to you. You can also email us directly at <a href="mailto:silverspringyc@gmail.com">silverspringyc@gmail.com</a>.</p>
   </div>
 
-  <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="ba14cefe-32de-433a-88dd-79c0b0dd4ce1">
     <input type="hidden" name="from_name" value="SSYC Website">
     <input type="hidden" name="redirect" value="https://silverspringyouthcouncil.github.io/thanks.html">
@@ -70,7 +70,32 @@
     </label>
     <p class="form-note"><span class="req">*</span> Required</p>
     <button type="submit">Send message</button>
+    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
   </form>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const form = e.target, btn = form.querySelector("button"), status = document.getElementById("formStatus");
+  btn.disabled = true; btn.textContent = "Sending..."; status.className = "form-status"; status.textContent = "";
+  try {
+    const data = Object.fromEntries(new FormData(form));
+    data.subject = "SSYC website: " + (data.subject || "New message");
+    delete data.redirect;
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.success) { window.location.href = "thanks.html"; return; }
+    throw new Error(out.message || ("Error " + res.status));
+  } catch (err) {
+    status.className = "form-status error";
+    status.innerHTML = "Sorry, your message didn't go through (" + String(err.message).replace(/[<>&]/g, "") + "). Please email us at <a href=\"mailto:silverspringyc@gmail.com\">silverspringyc@gmail.com</a>.";
+    btn.disabled = false; btn.textContent = "Send message";
+  }
+});
+</script>
 </section>
 <footer>
   <div class="social">
@@ -78,8 +103,8 @@
     <a href="#">TikTok</a>
     <a href="mailto:silverspringyc@gmail.com">Email</a>
   </div>
-  <p class="footer-email">Contact us: <a href="mailto:silverspringyc@gmail.com">silverspringyc@gmail.com</a></p>
   <small>&copy; 2026 Silver Spring Youth Council</small>
+  <p class="footer-email">Contact us: <a href="mailto:silverspringyc@gmail.com">silverspringyc@gmail.com</a></p>
 </footer>
 </body>
 </html>
