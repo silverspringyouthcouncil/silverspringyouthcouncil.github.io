@@ -216,3 +216,13 @@ footer .footer-email a{color:var(--steel)}
 .form-status{font-size:.9rem;margin:0}
 .form-status.error{color:#b4462e}
 footer .footer-email{margin:10px 0 0;font-size:.95rem}
+
+/* Community issue form */
+.issue-wrap{padding-top:20px}
+.issue-wrap h2{font-size:1.5rem;margin-bottom:10px}
+.issue-embed{margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.issue-embed iframe{display:block;width:100%;height:1150px;border:0}
+.issue-link{font-size:.9rem;margin-top:12px}
+footer .footer-issue{margin:0 0 12px}
+footer .footer-issue a{display:inline-block;padding:9px 20px;border:1px solid var(--steel);border-radius:999px;color:var(--steel);font-weight:700;font-size:.9rem;text-decoration:none}
+footer .footer-issue a:hover{background:var(--steel);color:#fff}
